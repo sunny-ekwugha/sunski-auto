@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunski Auto — Quality Pre-Owned & New Vehicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1b2d;
+    --navy-2: #1a2a42;
+    --sun: #ff8a3d;
+    --sun-2: #ffb547;
+    --cream: #fff8f1;
+    --ink: #1c2433;
+    --muted: #667085;
+    --line: #e9e2d8;
+    --white: #ffffff;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(15, 27, 45, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Outfit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1180px, 92%); margin: 0 auto; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; border: none; cursor: pointer;
+    font: inherit; font-weight: 600; transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--sun), var(--sun-2)); color: var(--navy); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 138, 61, .35); }
+  .btn-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+  .btn-dark { background: var(--navy); color: var(--white); }
+  .btn-dark:hover { background: var(--navy-2); }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 27, 45, .92); backdrop-filter: blur(10px);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 800; font-size: 1.35rem; letter-spacing: .3px; }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 60%, var(--sun-2) 0 38%, var(--sun) 39% 100%);
+    position: relative; overflow: hidden;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+    background: var(--navy);
+  }
+  .logo span em { font-style: normal; color: var(--sun); }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,.8); font-weight: 500; transition: color .15s; }
+  .nav-links a:hover { color: var(--sun-2); }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+  .phone { color: var(--white); font-weight: 600; font-size: .95rem; }
+  .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.6rem; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 400px at 85% 10%, rgba(255,138,61,.28), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: var(--white);
+    padding: 90px 0 140px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .eyebrow {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,181,71,.14); color: var(--sun-2); font-weight: 600; font-size: .85rem; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.08; font-weight: 800; margin-bottom: 18px; }
+  .hero h1 span { background: linear-gradient(135deg, var(--sun), var(--sun-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: rgba(255,255,255,.75); font-size: 1.15rem; max-width: 520px; margin-bottom: 30px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 36px; margin-top: 40px; }
+  .hero-stats strong { display: block; font-size: 1.8rem; color: var(--sun-2); }
+  .hero-stats small { color: rgba(255,255,255,.6); }
+  .hero-art { position: relative; }
+  .hero-art .sun {
+    position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, var(--sun-2), var(--sun) 70%);
+    right: 8%; top: -10%; opacity: .9; filter: blur(2px);
+  }
+  .hero-art svg { position: relative; width: 100%; height: auto; }
+
+  /* ---------- Search ---------- */
+  .search-wrap { margin-top: -70px; position: relative; z-index: 5; }
+  .search {
+    background: var(--white); border-radius: 20px; box-shadow: var(--shadow);
+    padding: 24px; display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 16px; align-items: end;
+  }
+  .field label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .field select, .field input, .field textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+    font: inherit; background: var(--white); color: var(--ink); transition: border-color .15s;
+  }
+  .field select:focus, .field input:focus, .field textarea:focus { outline: none; border-color: var(--sun); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 90px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 36px; flex-wrap: wrap; }
+  .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.15; }
+  .section-head p { color: var(--muted); max-width: 520px; }
+  .tag { color: var(--sun); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+
+  /* ---------- Filters & Cards ---------- */
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white);
+    font: inherit; font-weight: 500; cursor: pointer; transition: all .15s;
+  }
+  .chip:hover { border-color: var(--sun); }
+  .chip.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .card {
+    background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,27,45,.14); }
+  .card-img { height: 190px; display: grid; place-items: center; position: relative; }
+  .card-img svg { width: 78%; height: auto; }
+  .badge {
+    position: absolute; top: 14px; left: 14px; padding: 4px 12px; border-radius: 999px;
+    background: var(--white); font-size: .75rem; font-weight: 700; color: var(--navy);
+  }
+  .fav {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: rgba(255,255,255,.9); cursor: pointer; font-size: 1.05rem; transition: transform .15s;
+  }
+  .fav:hover { transform: scale(1.1); }
+  .fav.on { color: #e5484d; }
+  .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card-body h3 { font-size: 1.2rem; font-weight: 700; }
+  .card-body .sub { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
+  .specs { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+  .price { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+  .price small { display: block; font-size: .78rem; font-weight: 500; color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 40px; grid-column: 1 / -1; }
+
+  /* ---------- Why us ---------- */
+  .why { background: var(--white); }
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .feature { padding: 28px; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); }
+  .feature .icon {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--sun), var(--sun-2)); margin-bottom: 16px;
+  }
+  .feature h4 { font-size: 1.1rem; margin-bottom: 6px; }
+  .feature p { color: var(--muted); font-size: .95rem; }
+
+  /* ---------- Finance ---------- */
+  .finance-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--navy); color: var(--white);
+    border-radius: 24px; padding: 50px; position: relative; overflow: hidden;
+  }
+  .finance-box::before {
+    content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,138,61,.35), transparent 70%); right: -120px; top: -120px;
+  }
+  .finance-box h2 { font-size: 2.2rem; line-height: 1.15; margin-bottom: 14px; }
+  .finance-box p { color: rgba(255,255,255,.7); }
+  .calc { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 28px; position: relative; }
+  .range-row { margin-bottom: 18px; }
+  .range-row .top { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 6px; color: rgba(255,255,255,.75); }
+  .range-row .top b { color: var(--white); }
+  input[type=range] { width: 100%; accent-color: var(--sun); }
+  .result { margin-top: 10px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; align-items: end; }
+  .result .amount { font-size: 2.4rem; font-weight: 800; color: var(--sun-2); line-height: 1; }
+  .result small { color: rgba(255,255,255,.55); font-size: .8rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
+  .info-list { list-style: none; margin-top: 26px; display: grid; gap: 18px; }
+  .info-list li { display: flex; gap: 14px; align-items: flex-start; }
+  .info-list .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--white); display: grid; place-items: center; box-shadow: var(--shadow); flex-shrink: 0; }
+  .info-list b { display: block; }
+  .info-list span { color: var(--muted); font-size: .95rem; }
+  form.contact { background: var(--white); padding: 32px; border-radius: 20px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  form.contact .full { grid-column: 1 / -1; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px);
+    background: var(--navy); color: var(--white); padding: 14px 24px; border-radius: 12px;
+    box-shadow: var(--shadow); transition: transform .3s; z-index: 100; font-weight: 500;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--navy); color: rgba(255,255,255,.7); padding: 60px 0 30px; }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 40px; }
+  footer h5 { color: var(--white); font-size: 1rem; margin-bottom: 14px; }
+  footer ul { list-style: none; display: grid; gap: 8px; font-size: .95rem; }
+  footer a:hover { color: var(--sun-2); }
+  .copyright { border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px; font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid, .finance-box, .contact-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 520px; }
+    .search { grid-template-columns: 1fr 1fr; }
+    .search .btn { grid-column: 1 / -1; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links, .phone { display: none; }
+    .menu-toggle { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0;
+      background: var(--navy); padding: 20px 4%; gap: 16px;
+    }
+    .grid, .features, .search { grid-template-columns: 1fr; }
+    form.contact { grid-template-columns: 1fr; }
+    .finance-box { padding: 30px; }
+    .hero { padding: 60px 0 120px; }
+    .hero-stats { gap: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><div class="logo-mark"></div><span>Sunski <em>Auto</em></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inventory">Inventory</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#finance">Financing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:5555550123" class="phone">(555) 555-0123</a>
+      <a href="#contact" class="btn btn-primary">Book a Test Drive</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">☀ New arrivals every week</span>
+      <h1>Drive home <span>happy</span>.<br>Every single time.</h1>
+      <p>Hand-inspected new and pre-owned vehicles, honest pricing, and financing that fits your life. No pressure — just great cars.</p>
+      <div class="hero-actions">
+        <a href="#inventory" class="btn btn-primary">Browse Inventory →</a>
+        <a href="#finance" class="btn btn-ghost">Get Pre-Approved</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>500+</strong><small>Vehicles in stock</small></div>
+        <div><strong>150-pt</strong><small>Inspection</small></div>
+        <div><strong>7-day</strong><small>Return policy</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="sun"></div>
+      <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="260" cy="232" rx="230" ry="14" fill="rgba(0,0,0,.35)"/>
+        <path d="M40 180 Q45 140 100 132 L170 125 Q210 80 270 78 L340 80 Q390 84 425 125 L470 135 Q500 142 500 175 L500 195 Q500 205 488 205 L52 205 Q40 205 40 195 Z" fill="#ffffff"/>
+        <path d="M185 125 Q215 92 268 90 L330 92 Q370 95 400 125 Z" fill="#1a2a42"/>
+        <line x1="290" y1="90" x2="292" y2="125" stroke="#ffffff" stroke-width="5"/>
+        <path d="M40 175 L500 168" stroke="#ff8a3d" stroke-width="5"/>
+        <rect x="455" y="145" width="35" height="12" rx="6" fill="#ffb547"/>
+        <rect x="45" y="150" width="28" height="10" rx="5" fill="#ff8a3d"/>
+        <circle cx="140" cy="205" r="34" fill="#0f1b2d"/><circle cx="140" cy="205" r="16" fill="#cfd6e0"/>
+        <circle cx="400" cy="205" r="34" fill="#0f1b2d"/><circle cx="400" cy="205" r="16" fill="#cfd6e0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SEARCH ========== -->
+<div class="container search-wrap">
+  <form class="search" id="searchForm">
+    <div class="field">
+      <label for="sMake">Make</label>
+      <select id="sMake"><option value="">Any make</option></select>
+    </div>
+    <div class="field">
+      <label for="sType">Body Type</label>
+      <select id="sType">
+        <option value="">Any type</option>
+        <option>Sedan</option><option>SUV</option><option>Truck</option><option>Coupe</option><option>Electric</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sPrice">Max Price</label>
+      <select id="sPrice">
+        <option value="">No max</option>
+        <option value="20000">$20,000</option><option value="30000">$30,000</option>
+        <option value="45000">$45,000</option><option value="60000">$60,000</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sKeyword">Keyword</label>
+      <input id="sKeyword" type="text" placeholder="e.g. hybrid, AWD">
+    </div>
+    <button type="submit" class="btn btn-dark">Search Cars</button>
+  </form>
+</div>
+
+<!-- ========== INVENTORY ========== -->
+<section id="inventory">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag">Featured Inventory</span>
+        <h2>Find your next ride</h2>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-type="">All</button>
+        <button class="chip" data-type="Sedan">Sedan</button>
+        <button class="chip" data-type="SUV">SUV</button>
+        <button class="chip" data-type="Truck">Truck</button>
+        <button class="chip" data-type="Coupe">Coupe</button>
+        <button class="chip" data-type="Electric">Electric</button>
+      </div>
+    </div>
+    <div class="grid" id="carGrid"></div>
+  </div>
+</section>
+
+<!-- ========== WHY US ========== -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag">Why Sunski</span>
+        <h2>Car buying, minus the headache</h2>
+      </div>
+      <p>We built Sunski Auto around one idea: buying a car should feel as good as driving one.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="icon">🔍</div><h4>150-Point Inspection</h4><p>Every vehicle is checked by certified technicians before it hits our lot.</p></div>
+      <div class="feature"><div class="icon">💲</div><h4>Transparent Pricing</h4><p>The price you see is the price you pay. No hidden fees, no haggling.</p></div>
+      <div class="feature"><div class="icon">🔁</div><h4>7-Day Returns</h4><p>Not in love? Bring it back within 7 days for a full refund.</p></div>
+      <div class="feature"><div class="icon">🤝</div><h4>Trade-In Ready</h4><p>Get a fair, instant offer on your current vehicle toward your next one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINANCE ========== -->
+<section id="finance">
+  <div class="container">
+    <div class="finance-box">
+      <div style="position:relative">
+        <span class="tag">Financing</span>
+        <h2>Estimate your monthly payment</h2>
+        <p>Adjust the sliders to see what fits your budget. Our finance team works with all credit types to find you the best rate available.</p>
+        <div style="margin-top:28px"><a href="#contact" class="btn btn-primary">Apply for Financing</a></div>
+      </div>
+      <div class="calc">
+        <div class="range-row">
+          <div class="top"><span>Vehicle Price</span><b id="vPriceOut">$30,000</b></div>
+          <input type="range" id="vPrice" min="5000" max="100000" step="500" value="30000">
+        </div>
+        <div class="range-row">
+          <div class="top"><span>Down Payment</span><b id="vDownOut">$5,000</b></div>
+          <input type="range" id="vDown" min="0" max="30000" step="500" value="5000">
+        </div>
+        <div class="range-row">
+          <div class="top"><span>Interest Rate (APR)</span><b id="vRateOut">6.5%</b></div>
+          <input type="range" id="vRate" min="0" max="20" step="0.1" value="6.5">
+        </div>
+        <div class="range-row">
+          <div class="top"><span>Loan Term</span><b id="vTermOut">60 months</b></div>
+          <input type="range" id="vTerm" min="24" max="84" step="12" value="60">
+        </div>
+        <div class="result">
+          <div><small>Estimated monthly</small><div class="amount" id="monthly">$0</div></div>
+          <small>Estimate only.<br>Taxes &amp; fees not included.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" style="padding-top:20px">
+  <div class="container contact-grid">
+    <div>
+      <span class="tag">Get in Touch</span>
+      <h2 style="font-size:2.3rem;line-height:1.15;font-weight:800">Schedule a test drive</h2>
+      <p style="color:var(--muted);margin-top:10px">Tell us what you're looking for and a Sunski specialist will reach out within one business day.</p>
+      <ul class="info-list">
+        <li><div class="ic">📍</div><div><b>Showroom</b><span>123 Sunrise Blvd, Your City, ST 00000</span></div></li>
+        <li><div class="ic">📞</div><div><b>Phone</b><span>(555) 555-0123</span></div></li>
+        <li><div class="ic">🕘</div><div><b>Hours</b><span>Mon–Sat 9am–7pm · Sun 11am–5pm</span></div></li>
+      </ul>
+    </div>
+    <form class="contact" id="contactForm">
+      <!-- Honeypot: hidden from people, bots tend to fill it in -->
+      <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="field"><label for="cName">Full Name</label><input id="cName" required placeholder="Jane Doe"></div>
+      <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" placeholder="(555) 000-0000"></div>
+      <div class="field full"><label for="cEmail">Email</label><input id="cEmail" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="cCar">Vehicle of Interest</label><select id="cCar"><option value="">Not sure yet</option></select></div>
+      <div class="field"><label for="cDate">Preferred Date</label><input id="cDate" type="date"></div>
+      <div class="field full"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" placeholder="Anything we should know?"></textarea></div>
+      <div class="full"><button type="submit" class="btn btn-primary" style="width:100%">Send Request</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo" style="margin-bottom:14px"><div class="logo-mark"></div><span>Sunski <em>Auto</em></span></a>
+        <p style="max-width:300px;font-size:.95rem">Quality vehicles, honest prices, and a team that actually cares. Drive home happy.</p>
+      </div>
+      <div><h5>Shop</h5><ul><li><a href="#inventory">New Vehicles</a></li><li><a href="#inventory">Pre-Owned</a></li><li><a href="#inventory">Electric</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="#finance">Financing</a></li><li><a href="#contact">Trade-In</a></li><li><a href="#contact">Test Drive</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#why">About Us</a></li><li><a href="#contact">Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year"></span> Sunski Auto. All rights reserved.</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- Inventory is loaded from the backend (/api/cars). ----
+  // This list is only a fallback if the page is opened without the server running.
+  const API = "/api";
+  let cars = [];
+  const FALLBACK_CARS = [
+    { id: 1, make: "Toyota",    model: "Camry XSE",        year: 2023, type: "Sedan",    price: 28900, miles: 12400, fuel: "Hybrid",   trans: "Auto", color: "#d94f3d", badge: "Certified" },
+    { id: 2, make: "Honda",     model: "CR-V EX-L",        year: 2022, type: "SUV",      price: 31500, miles: 21800, fuel: "Gas",      trans: "Auto", color: "#3a6ea5", badge: "Low Miles" },
+    { id: 3, make: "Ford",      model: "F-150 Lariat",     year: 2021, type: "Truck",    price: 42750, miles: 34200, fuel: "Gas",      trans: "Auto", color: "#2b2f36", badge: "4x4" },
+    { id: 4, make: "Tesla",     model: "Model 3 Long Range", year: 2023, type: "Electric", price: 38900, miles: 9800,  fuel: "Electric", trans: "Auto", color: "#e9edf2", badge: "New Arrival" },
+    { id: 5, make: "Chevrolet", model: "Camaro 2SS",       year: 2020, type: "Coupe",    price: 33400, miles: 27600, fuel: "Gas",      trans: "Manual", color: "#f2b630", badge: "V8" },
+    { id: 6, make: "Mazda",     model: "CX-5 Signature",   year: 2024, type: "SUV",      price: 36200, miles: 3100,  fuel: "Gas",      trans: "Auto", color: "#8c1c2b", badge: "Like New" },
+    { id: 7, make: "Hyundai",   model: "Elantra SEL",      year: 2022, type: "Sedan",    price: 19800, miles: 25300, fuel: "Gas",      trans: "Auto", color: "#6b7a8f", badge: "Great Value" },
+    { id: 8, make: "Ford",      model: "Mustang Mach-E",   year: 2022, type: "Electric", price: 41200, miles: 15700, fuel: "Electric", trans: "Auto", color: "#2f8f83", badge: "AWD" },
+    { id: 9, make: "Toyota",    model: "Tacoma TRD",       year: 2021, type: "Truck",    price: 35900, miles: 30100, fuel: "Gas",      trans: "Auto", color: "#c26a2f", badge: "Off-Road" },
+  ];
+
+  const bgTints = ["#fdeee2", "#e8f0f8", "#eef0f3", "#fff3dc", "#eaf5f3", "#f6e9ec"];
+  const favorites = new Set();
+  let activeType = "";
+
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => "$" + Math.round(n).toLocaleString();
+
+  // Simple car silhouettes per body type
+  function carSVG(type, color) {
+    const wheels = (a, b) => `
+      <circle cx="${a}" cy="118" r="20" fill="#1c2433"/><circle cx="${a}" cy="118" r="9" fill="#cfd6e0"/>
+      <circle cx="${b}" cy="118" r="20" fill="#1c2433"/><circle cx="${b}" cy="118" r="9" fill="#cfd6e0"/>`;
+    const shadow = `<ellipse cx="150" cy="138" rx="130" ry="7" fill="rgba(0,0,0,.12)"/>`;
+    const bodies = {
+      Sedan:  `<path d="M20 110 Q22 88 55 84 L95 80 Q120 52 160 52 L195 54 Q225 58 245 82 L272 88 Q288 92 288 108 L288 116 Q288 122 280 122 L28 122 Q20 122 20 116 Z" fill="${color}"/>
+               <path d="M105 80 Q125 60 158 60 L192 62 Q215 65 232 80 Z" fill="#2a3a52" opacity=".85"/>`,
+      SUV:    `<path d="M18 112 L20 78 Q22 66 40 64 L80 62 Q95 40 120 38 L230 38 Q250 40 262 62 L280 70 Q290 74 290 90 L290 116 Q290 122 282 122 L26 122 Q18 122 18 116 Z" fill="${color}"/>
+               <path d="M92 62 Q104 46 122 46 L226 46 Q242 48 250 62 Z" fill="#2a3a52" opacity=".85"/>`,
+      Truck:  `<path d="M16 112 L18 70 Q20 60 34 60 L150 60 L150 40 Q152 34 160 34 L215 34 Q232 36 245 58 L278 66 Q290 70 290 86 L290 116 Q290 122 282 122 L24 122 Q16 122 16 116 Z" fill="${color}"/>
+               <path d="M160 58 L160 42 L212 42 Q224 44 234 58 Z" fill="#2a3a52" opacity=".85"/>`,
+      Coupe:  `<path d="M18 112 Q20 94 50 90 L105 84 Q140 58 180 58 L205 60 Q235 66 258 88 L280 94 Q290 98 290 110 L290 116 Q290 122 282 122 L26 122 Q18 122 18 116 Z" fill="${color}"/>
+               <path d="M118 84 Q145 66 178 66 L202 68 Q225 72 242 86 Z" fill="#2a3a52" opacity=".85"/>`,
+    };
+    const body = bodies[type] || bodies.Sedan;
+    return `<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">${shadow}${body}${wheels(75, 232)}</svg>`;
+  }
+
+  function render(list) {
+    const grid = $("carGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty">No vehicles match your search. Try widening your filters.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map((c, i) => {
+      const shape = c.type === "Electric" ? (c.model.includes("Mach") ? "SUV" : "Sedan") : c.type;
+      return `
+      <article class="card">
+        <div class="card-img" style="background:${bgTints[i % bgTints.length]}">
+          <span class="badge">${esc(c.badge)}</span>
+          <button class="fav ${favorites.has(c.id) ? "on" : ""}" data-id="${c.id}" aria-label="Save">${favorites.has(c.id) ? "♥" : "♡"}</button>
+          ${carSVG(shape, /^#[0-9a-fA-F]{6}$/.test(c.color) ? c.color : "#6b7a8f")}
+        </div>
+        <div class="card-body">
+          <h3>${esc(`${c.year} ${c.make} ${c.model}`)}</h3>
+          <div class="sub">${esc(c.type)}</div>
+          <div class="specs">
+            <span>⏱ ${c.miles.toLocaleString()} mi</span>
+            <span>⛽ ${esc(c.fuel)}</span>
+            <span>⚙ ${esc(c.trans)}</span>
+          </div>
+          <div class="card-foot">
+            <div class="price">${money(c.price)}<small>est. ${money(estimate(c.price, c.price * 0.1, 6.5, 60))}/mo</small></div>
+            <button class="btn btn-dark" data-view="${c.id}">View</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function applyFilters() {
+    const make = $("sMake").value;
+    const type = $("sType").value || activeType;
+    const max = Number($("sPrice").value) || Infinity;
+    const kw = $("sKeyword").value.trim().toLowerCase();
+    const list = cars.filter(c =>
+      (!make || c.make === make) &&
+      (!type || c.type === type) &&
+      c.price <= max &&
+      (!kw || `${c.make} ${c.model} ${c.fuel} ${c.badge} ${c.type}`.toLowerCase().includes(kw))
+    );
+    render(list);
+  }
+
+  // Escape text from the server before putting it into HTML
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  // Populate dropdowns from the loaded inventory
+  function populateDropdowns() {
+    $("sMake").innerHTML = `<option value="">Any make</option>`;
+    $("cCar").innerHTML = `<option value="">Not sure yet</option>`;
+    [...new Set(cars.map(c => c.make))].sort().forEach(m => $("sMake").insertAdjacentHTML("beforeend", `<option>${esc(m)}</option>`));
+    cars.forEach(c => $("cCar").insertAdjacentHTML("beforeend", `<option value="${c.id}">${esc(`${c.year} ${c.make} ${c.model}`)}</option>`));
+  }
+
+  async function loadInventory() {
+    $("carGrid").innerHTML = `<div class="empty">Loading vehicles…</div>`;
+    try {
+      const res = await fetch(`${API}/cars?limit=100`);
+      if (!res.ok) throw new Error(res.status);
+      cars = (await res.json()).data;
+    } catch (err) {
+      console.warn("Backend not reachable, showing sample inventory.", err);
+      cars = FALLBACK_CARS;
+    }
+    populateDropdowns();
+    applyFilters();
+  }
+
+  // Search form
+  $("searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    activeType = "";
+    document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("active", ch.dataset.type === $("sType").value));
+    applyFilters();
+    $("inventory").scrollIntoView();
+  });
+
+  // Chips
+  $("chips").addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    document.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+    chip.classList.add("active");
+    activeType = chip.dataset.type;
+    $("sType").value = "";
+    applyFilters();
+  });
+
+  // Card actions
+  $("carGrid").addEventListener("click", (e) => {
+    const fav = e.target.closest(".fav");
+    const view = e.target.closest("[data-view]");
+    if (fav) {
+      const id = Number(fav.dataset.id);
+      favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+      toast(favorites.has(id) ? "Saved to favorites ♥" : "Removed from favorites");
+      applyFilters();
+    }
+    if (view) {
+      $("cCar").value = view.dataset.view;
+      $("contact").scrollIntoView();
+      toast("Vehicle selected — fill in your details to book a test drive");
+    }
+  });
+
+  // Payment calculator
+  function estimate(price, down, rate, months) {
+    const principal = Math.max(price - down, 0);
+    const r = rate / 100 / 12;
+    if (r === 0) return principal / months;
+    return principal * r / (1 - Math.pow(1 + r, -months));
+  }
+  function updateCalc() {
+    const p = +$("vPrice").value, d = +$("vDown").value, r = +$("vRate").value, t = +$("vTerm").value;
+    $("vPriceOut").textContent = money(p);
+    $("vDownOut").textContent = money(d);
+    $("vRateOut").textContent = r.toFixed(1) + "%";
+    $("vTermOut").textContent = t + " months";
+    $("monthly").textContent = money(estimate(p, d, r, t));
+  }
+  ["vPrice", "vDown", "vRate", "vTerm"].forEach(id => $(id).addEventListener("input", updateCalc));
+
+  // Contact form
+  $("contactForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector("button[type=submit]");
+    const payload = {
+      name: $("cName").value,
+      phone: $("cPhone").value,
+      email: $("cEmail").value,
+      carId: $("cCar").value || null,
+      preferredDate: $("cDate").value,
+      message: $("cMsg").value,
+      website: $("cWebsite").value, // honeypot
+    };
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    try {
+      const res = await fetch(`${API}/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.details ? out.details.join(", ") : out.error || "Something went wrong");
+      toast(`Thanks, ${payload.name.split(" ")[0] || "friend"}! We'll be in touch soon.`);
+      form.reset();
+    } catch (err) {
+      toast(`Couldn't send: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Send Request";
+    }
+  });
+
+  // Mobile menu
+  $("menuToggle").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+  $("navLinks").addEventListener("click", (e) => { if (e.target.tagName === "A") $("navLinks").classList.remove("open"); });
+
+  // Toast
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  $("year").textContent = new Date().getFullYear();
+  loadInventory();
+  updateCalc();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+services:
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?missing}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?missing}
+    volumes:
+      - mongo-data:/data/db
+
+  mongo-express:
+    image: mongo-express
+    ports:
+      - "8081:8081"
+    depends_on: [mongodb]
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: ${ME_LOGIN_USER:?missing}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${ME_LOGIN_PASSWORD:?missing}
+
+  app:
+    image: 535203103719.dkr.ecr.us-east-1.amazonaws.com/sunski-auto:latest
+    pull_policy: always
+    ports:
+      - "3000:3000"
+    depends_on: [mongodb]
+    environment:
+      MONGODB_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongodb:27017/?authSource=admin
+      MONGODB_DB: ${APP_DB_NAME:-sunski-auto}
+      ADMIN_API_KEY: ${APP_ADMIN_API_KEY:?missing}
+      PORT: 3000
+
+volumes:
+  mongo-data:
+    driver: local

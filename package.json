@@ -1,0 +1,19 @@
+{
+  "name": "sunski-auto",
+  "version": "2.0.0",
+  "description": "Sunski Auto - car sales website (Node.js + Express + MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "import-json": "node scripts/import-json.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mongodb": "^6.22.0"
+  }
+}
